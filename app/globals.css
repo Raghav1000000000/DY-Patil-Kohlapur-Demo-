@@ -1,0 +1,499 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════════════════ */
+:root {
+  /* Brand colours — kept in sync with tailwind.config.js */
+  --navy-900: #0A1020;
+  --navy-800: #0F1A30;
+  --navy-700: #1B2A4A;
+  --navy-600: #243557;
+  --gold:     #C9982A;
+  --gold-lt:  #E8B84B;
+  --gold-bg:  #FBF3E3;
+  --cream:    #F4F1EB;
+  --cream-lt: #FAF8F5;
+  --text-1:   #111827;
+  --text-2:   #374151;
+  --text-3:   #6B7280;
+  --cream-line: #E5DFD3; /* accreditation strip border */
+
+  /* Motion tokens — use in JS (getComputedStyle) or inline styles */
+  --dur-fast:      150ms;
+  --dur-base:      250ms;
+  --dur-slow:      400ms;
+  --dur-slower:    600ms;
+  --ease-premium:  cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-inter), system-ui, Arial, sans-serif;
+  color: var(--text-1);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em; /* tighter = more premium/editorial */
+}
+
+/* ══ Scroll entrance ══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+.delay-4 { transition-delay: 0.32s; }
+.delay-5 { transition-delay: 0.40s; }
+.delay-6 { transition-delay: 0.48s; }
+.delay-7 { transition-delay: 0.56s; }
+.delay-8 { transition-delay: 0.64s; }
+
+/* ══ Announcement ticker ══ */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+/* ══ Global focus ring — gold outline, respects keyboard only ══ */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ══ Skip to main content link ══ */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.625rem 1.25rem;
+  background: var(--gold);
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transition: top var(--dur-fast);
+}
+.skip-to-content:focus-visible {
+  top: 0;
+  outline: 2px solid var(--navy-700);
+  outline-offset: 2px;
+}
+
+/* ══ Buttons ══ */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 30px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-gold:hover  { background: var(--gold-lt); }
+.btn-gold:active { transform: scale(0.97); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 30px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.75); }
+
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy-700);
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 30px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-navy:hover  { background: var(--navy-600); }
+.btn-navy:active { transform: scale(0.97); }
+
+/* ══ Gold bar accent ══ */
+.gbar   { width: 44px; height: 3px; background: var(--gold); border-radius: 2px; margin: 10px 0 20px; }
+.gbar-c { width: 44px; height: 3px; background: var(--gold); border-radius: 2px; margin: 10px auto 20px; }
+
+/* ══ Section label ══ */
+.slabel {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ══ Card lift hover ══ */
+.clift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.clift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(27,42,74,0.13);
+}
+
+/* ══ Image zoom wrapper ══ */
+.izoom { overflow: hidden; }
+.izoom img, .izoom .izoom-img {
+  transition: transform 0.5s ease;
+}
+.izoom:hover img, .izoom:hover .izoom-img {
+  transform: scale(1.06);
+}
+
+/* ══ College image card ══ */
+.college-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  height: 240px;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+}
+.college-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.college-card:hover img { transform: scale(1.07); }
+
+.cc-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,18,36,0.92) 0%, rgba(10,18,36,0.3) 60%, transparent 100%);
+  transition: background 0.3s;
+}
+.college-card:hover .cc-overlay {
+  background: linear-gradient(to top, rgba(10,18,36,0.97) 0%, rgba(10,18,36,0.5) 60%, transparent 100%);
+}
+
+.cc-gold-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.college-card:hover .cc-gold-bar { transform: scaleX(1); }
+
+.cc-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px;
+}
+
+.cc-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold);
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.college-card:hover .cc-apply {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══ Nav link underline ══ */
+.nav-link {
+  position: relative;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 6px 10px;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 10px;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+.nav-link:hover { color: var(--navy-700); }
+.nav-link:hover::after { width: calc(100% - 20px); }
+
+/* ══ Stat number ══ */
+.stat-num {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+
+/* ══ Stream badge colours ══ */
+.sb-medical       { background:#FEF2F2; color:#991B1B; border-color:#FECACA; }
+.sb-nursing       { background:#F5F3FF; color:#5B21B6; border-color:#DDD6FE; }
+.sb-physiotherapy { background:#ECFDF5; color:#065F46; border-color:#A7F3D0; }
+.sb-pharmacy      { background:#EFF6FF; color:#1E40AF; border-color:#BFDBFE; }
+.sb-engineering   { background:#FFFBEB; color:#92400E; border-color:#FDE68A; }
+.sb-management    { background:#EEF2FF; color:#3730A3; border-color:#C7D2FE; }
+.sb-hospitality   { background:#FFF7ED; color:#9A3412; border-color:#FED7AA; }
+.sb-research      { background:#ECFEFF; color:#155E75; border-color:#A5F3FC; }
+
+/* ══ Stream left borders ══ */
+.bl-medical       { border-left: 4px solid #DC2626; }
+.bl-nursing       { border-left: 4px solid #7C3AED; }
+.bl-physiotherapy { border-left: 4px solid #059669; }
+.bl-pharmacy      { border-left: 4px solid #2563EB; }
+.bl-engineering   { border-left: 4px solid #D97706; }
+.bl-management    { border-left: 4px solid #4F46E5; }
+.bl-hospitality   { border-left: 4px solid #B45309; }
+.bl-research      { border-left: 4px solid #0891B2; }
+
+/* ═══════════════════════════════════════════════════════════════
+   BACKWARD COMPAT ALIASES (used in hospital, colleges, admissions)
+═══════════════════════════════════════════════════════════════ */
+.display-heading { letter-spacing: -0.02em; }
+.section-heading { font-family: var(--font-playfair), Georgia, serif; font-size: 1.875rem; font-weight: 700; color: var(--navy-700); line-height: 1.2; }
+.label-tag { font-family: var(--font-inter), sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+.section-label { font-family: var(--font-inter), sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+.stat-number { font-family: var(--font-playfair), Georgia, serif; font-weight: 700; color: var(--gold); }
+.section-pad    { padding-top: 5rem; padding-bottom: 5rem; }
+.section-pad-sm { padding-top: 3rem; padding-bottom: 3rem; }
+.gold-bar   { width: 44px; height: 3px; background: var(--gold); border-radius: 2px; margin: 10px 0 20px; }
+.gold-bar-c { width: 44px; height: 3px; background: var(--gold); border-radius: 2px; margin: 10px auto 20px; }
+.gold-bar-center { width: 44px; height: 3px; background: var(--gold); border-radius: 2px; margin: 10px auto 20px; }
+.card-base { background: white; border: 1px solid #E5E7EB; border-radius: 1rem; transition: box-shadow .2s, transform .2s; }
+.card-base:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+.card-lift { transition: transform .25s ease, box-shadow .25s ease; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(27,42,74,.12); }
+.img-card { overflow: hidden; }
+.img-card img { transition: transform .5s ease; }
+.img-card:hover img { transform: scale(1.06); }
+.btn-white { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); color: #fff; font-family: var(--font-inter), sans-serif; font-size: 14px; font-weight: 600; padding: 13px 30px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; transition: background 0.2s, border-color 0.2s; white-space: nowrap; }
+.btn-white:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.75); }
+.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); color: #fff; font-family: var(--font-inter), sans-serif; font-size: 14px; font-weight: 600; padding: 13px 30px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; text-decoration: none; transition: background 0.2s, border-color 0.2s; white-space: nowrap; }
+.btn-outline:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.75); }
+.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--navy-700); font-family: var(--font-inter), sans-serif; font-size: 14px; font-weight: 600; padding: 11px 28px; border-radius: 8px; border: 2px solid var(--navy-700); cursor: pointer; text-decoration: none; transition: all .2s; }
+.btn-outline-dark:hover { background: var(--navy-700); color: #fff; }
+/* Stream legacy */
+.stream-medical       { border-left: 4px solid #DC2626; }
+.stream-nursing       { border-left: 4px solid #7C3AED; }
+.stream-physiotherapy { border-left: 4px solid #059669; }
+.stream-pharmacy      { border-left: 4px solid #2563EB; }
+.stream-engineering   { border-left: 4px solid #D97706; }
+.stream-management    { border-left: 4px solid #4F46E5; }
+.stream-hospitality   { border-left: 4px solid #B45309; }
+.stream-research      { border-left: 4px solid #0891B2; }
+/* Badge legacy */
+.badge-medical       { background:#FEF2F2; color:#991B1B; border-color:#FECACA; }
+.badge-nursing       { background:#F5F3FF; color:#5B21B6; border-color:#DDD6FE; }
+.badge-physiotherapy { background:#ECFDF5; color:#065F46; border-color:#A7F3D0; }
+.badge-pharmacy      { background:#EFF6FF; color:#1E40AF; border-color:#BFDBFE; }
+.badge-engineering   { background:#FFFBEB; color:#92400E; border-color:#FDE68A; }
+.badge-management    { background:#EEF2FF; color:#3730A3; border-color:#C7D2FE; }
+.badge-hospitality   { background:#FFF7ED; color:#9A3412; border-color:#FED7AA; }
+.badge-research      { background:#ECFEFF; color:#155E75; border-color:#A5F3FC; }
+/* Border legacy */
+.border-medical       { border-left: 4px solid #DC2626; }
+.border-nursing       { border-left: 4px solid #7C3AED; }
+.border-physiotherapy { border-left: 4px solid #059669; }
+.border-pharmacy      { border-left: 4px solid #2563EB; }
+.border-engineering   { border-left: 4px solid #D97706; }
+.border-management    { border-left: 4px solid #4F46E5; }
+.border-hospitality   { border-left: 4px solid #B45309; }
+.border-research      { border-left: 4px solid #0891B2; }
+/* Reveal delay legacy */
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+/* College img card legacy */
+.college-img-card { position: relative; overflow: hidden; border-radius: 14px; height: 240px; cursor: pointer; display: block; text-decoration: none; }
+.college-img-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.college-img-card:hover img { transform: scale(1.07); }
+.college-img-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,18,36,0.92) 0%, rgba(10,18,36,0.3) 60%, transparent 100%); transition: background 0.3s; }
+.college-img-card:hover .overlay { background: linear-gradient(to top, rgba(10,18,36,0.97) 0%, rgba(10,18,36,0.5) 60%, transparent 100%); }
+.college-img-card .card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; }
+.college-img-card .gold-line { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+.college-img-card:hover .gold-line { transform: scaleX(1); }
+.college-img-card .apply-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--gold); color: #fff; font-family: var(--font-inter), sans-serif; font-size: 12px; font-weight: 600; padding: 7px 16px; border-radius: 6px; text-decoration: none; opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease; margin-top: 10px; cursor: pointer; }
+.college-img-card:hover .apply-btn { opacity: 1; transform: translateY(0); }
+
+/* ══ Hero entrance sequence ══ */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-seq {
+  opacity: 0;
+  animation: hero-in 0.75s var(--ease-out-expo) forwards;
+}
+.hero-seq-1 { animation-delay: 0.05s; }
+.hero-seq-2 { animation-delay: 0.20s; }
+.hero-seq-3 { animation-delay: 0.35s; }
+.hero-seq-4 { animation-delay: 0.50s; }
+.hero-seq-5 { animation-delay: 0.65s; }
+
+/* ══ Mobile drawer entrance ══ */
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mobile-drawer {
+  animation: drawer-in 0.22s var(--ease-out-expo) forwards;
+}
+
+/* ══ WhatsApp float entrance + attention pulse ══ */
+@keyframes wa-enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+  70%  { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+.wa-float {
+  animation:
+    wa-enter 0.55s var(--ease-out-expo) 1.2s both,
+    wa-pulse 2.8s ease-in-out 4s infinite;
+}
+
+/* ══ Active nav link ══ */
+.nav-link-active { color: var(--navy-700) !important; }
+.nav-link-active::after { width: calc(100% - 20px) !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION — disable all non-essential animation &
+   transition for users who request it via OS settings.
+   All animated elements must still be fully visible/usable.
+═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  /* Immediately show scroll-reveal content */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  /* Flatten card-lift hover */
+  .clift,
+  .card-lift {
+    transition: box-shadow var(--dur-fast) !important;
+  }
+  .clift:hover,
+  .card-lift:hover {
+    transform: none !important;
+  }
+  /* No image zoom */
+  .izoom img,
+  .izoom .izoom-img,
+  .img-card img,
+  .college-card img,
+  .college-img-card img {
+    transition: none !important;
+  }
+  .izoom:hover img,
+  .izoom:hover .izoom-img,
+  .img-card:hover img,
+  .college-card:hover img,
+  .college-img-card:hover img {
+    transform: none !important;
+  }
+  /* College card hover reveals — show always */
+  .cc-gold-bar,
+  .college-img-card .gold-line {
+    transition: none !important;
+    transform: scaleX(1) !important;
+  }
+  .cc-apply,
+  .college-img-card .apply-btn {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Nav underline */
+  .nav-link::after { transition: none !important; }
+  /* Button press */
+  .btn-gold:active,
+  .btn-navy:active { transform: none !important; }
+  /* Stop ticker scroll */
+  .ticker-track { animation: none !important; }
+  /* Disable hero entrance */
+  .hero-seq { animation: none !important; opacity: 1 !important; transform: none !important; }
+  /* Disable mobile drawer entrance */
+  .mobile-drawer { animation: none !important; }
+  /* Disable WhatsApp float */
+  .wa-float { animation: none !important; }
+}
